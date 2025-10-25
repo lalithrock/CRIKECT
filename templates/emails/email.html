@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Confirmation</title>
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            background-color: #f9f9f9;
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            padding: 25px;
+            max-width: 600px;
+            margin: auto;
+        }
+        h2 {
+            color: #2a2a2a;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            background-color: #fefefe;
+        }
+        p {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Hello {{ name }},</h2>
+        <p>Your booking at <strong>Rock Turf</strong> has been confirmed. Here are the details:</p>
+        <ul>
+            {% for b in booking_details %}
+            <li>
+                <strong>Sport:</strong> {{ b.sport }}<br>
+                <strong>Date:</strong> {{ b.date }}<br>
+                <strong>Time:</strong> {{ b.start }} - {{ b.end }}<br>
+                <strong>Booking Type:</strong> {{ b.booking_type }}
+            </li>
+            {% endfor %}
+        </ul>
+        <p>Thank you for booking with us!</p>
+    </div>
+</body>
+</html>

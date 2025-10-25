@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Delete Booking</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 100px; }
+    button { padding: 10px 20px; margin: 10px; border: none; border-radius: 5px; }
+    .confirm { background: #dc3545; color: white; }
+    .cancel { background: #6c757d; color: white; }
+  </style>
+</head>
+<body>
+  <h1>Are you sure you want to delete this booking?</h1>
+  <p>{{ booking.date }} - {{ booking.start_time }} to {{ booking.end_time }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="confirm">Yes, Delete</button>
+    <a href="{% url 'mybook' %}" class="cancel">Cancel</a>
+  </form>
+</body>
+</html>

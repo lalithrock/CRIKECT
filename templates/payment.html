@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment | Rock Sports Turf</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.05);
+        padding: 40px;
+        border-radius: 15px;
+        max-width: 600px;
+        width: 100%;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        backdrop-filter: blur(10px);
+        animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 25px;
+        color: #00ffcc;
+        text-shadow: 0 0 15px rgba(0,255,204,0.6);
+    }
+
+    .details {
+        background: rgba(0,0,0,0.2);
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+    }
+
+    .details p {
+        margin: 8px 0;
+        font-size: 16px;
+        color: #f0f0f0;
+    }
+
+    .slot-box {
+        margin-top: 15px;
+        background: rgba(0,0,0,0.3);
+        border-left: 5px solid #00ffcc;
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    .slot-box p {
+        margin: 6px 0;
+        padding: 6px 10px;
+        background: rgba(0,0,0,0.2);
+        border-radius: 5px;
+    }
+
+    button {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #000;
+        background: linear-gradient(90deg, #00ffcc, #0077b6);
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+        background: linear-gradient(90deg, #0077b6, #00ffcc);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 7px 20px rgba(0,0,0,0.5);
+    }
+
+    @media (max-width: 600px) {
+        .card { padding: 30px 20px; }
+        h2 { font-size: 1.7rem; }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Confirm Your Payment</h2>
+
+    <div class="details">
+        <p><strong>Sport:</strong> {{ sport_type }}</p>
+        <p><strong>Name:</strong> {{ name }}</p>
+        <p><strong>Phone:</strong> {{ phone }}</p>
+        <p><strong>Email:</strong> {{ email }}</p>
+        <p><strong>Booking Type:</strong> {{ booking_type }}</p>
+        <p><strong>Total Amount:</strong> ₹{{ total_amount }}</p>
+
+        <div class="slot-box">
+            <h3>Selected Slots:</h3>
+            {% for key, values in selected_slots.items %}
+                {% for slot in values %}
+                    <p><strong>{{ key|slice:"6:" }}</strong> : {{ slot }}</p>
+                {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <form method="post" action="{% url 'confirm' %}">
+        {% csrf_token %}
+        <button type="submit">Confirm & Pay</button>
+    </form>
+</div>
+
+</body>
+</html>

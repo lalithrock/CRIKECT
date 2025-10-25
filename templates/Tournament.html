@@ -1,0 +1,176 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upcoming Tournament Rules | Rock Sports Turf</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      margin-bottom: 40px;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      background: linear-gradient(90deg, #00e5ff, #00b894);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    section {
+      max-width: 950px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.3);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #00e5ff;
+      border-bottom: 2px solid rgba(0,229,255,0.5);
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin-top: 25px;
+      margin-bottom: 10px;
+      color: #00b894;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul li {
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+      transition: transform 0.3s ease, color 0.3s ease;
+      cursor: default;
+    }
+
+    ul li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: #00e5ff;
+      font-weight: bold;
+    }
+
+    ul li:hover {
+      transform: translateX(5px);
+      color: #00ffe0;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 28px;
+      background: linear-gradient(145deg, #00b894, #00e5ff);
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    a:hover {
+      background: linear-gradient(145deg, #00e5ff, #00b894);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 700px) {
+      header h1 { font-size: 2rem; }
+      section { padding: 25px; }
+      h2 { font-size: 1.5rem; }
+      h3 { font-size: 1.2rem; }
+      a { font-size: 14px; padding: 12px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Upcoming Tournament Rules</h1>
+  </header>
+
+  <section>
+    <h2>Tournament Types</h2>
+    <ul>
+      <li><strong>Box Cricket (6-a-side):</strong> Fast-paced matches, 5 overs per side.</li>
+      <li><strong>Tennis Ball Cricket (8-a-side):</strong> Casual format, 6–8 overs. Popular for turf leagues.</li>
+      <li><strong>Leather Ball Cricket (11-a-side):</strong> Full-format matches, minimum 10 overs per side.</li>
+      <li><strong>Knockout Format:</strong> Single elimination — lose once, out.</li>
+      <li><strong>League Format:</strong> Round-robin followed by semi-finals and finals.</li>
+      <li><strong>Mixed Sports Turf Challenge:</strong> Multi-sport knockout including football, volleyball, and cricket.</li>
+    </ul>
+
+    <h2>Rules & Regulations</h2>
+
+    <h3>General Rules</h3>
+    <ul>
+      <li>All players must wear turf-friendly shoes (no spikes).</li>
+      <li>Matches start on time. Late arrival = walkover.</li>
+      <li>Umpire’s decision is final.</li>
+      <li>No abusive language or aggressive behavior.</li>
+      <li>Only registered players allowed to participate.</li>
+    </ul>
+
+    <h3>Cricket-Specific Rules</h3>
+    <ul>
+      <li>Toss decides batting/bowling.</li>
+      <li>Powerplay: First 2 overs (2 fielders outside circle).</li>
+      <li>No-ball = free hit.</li>
+      <li>Over-arm bowling only.</li>
+      <li>Max 2 overs per bowler in short formats.</li>
+    </ul>
+
+    <h3>Turf Conduct</h3>
+    <ul>
+      <li>No food or drinks allowed on turf.</li>
+      <li>Damage to turf will be penalized.</li>
+      <li>Respect staff and volunteers at all times.</li>
+    </ul>
+
+    <a href="{% url 'fun' %}">Login to Register</a>
+  </section>
+
+</body>
+</html>
